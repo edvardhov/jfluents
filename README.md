@@ -10,27 +10,30 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
-jfluents is a zero-configuration utility that takes a JSON data instance and instantly generates a beautiful, interactive Microsoft Fluent UI v9 form. Export the same JSON to a production-grade Pydantic model via FastAPI.
+jfluents is a zero-configuration utility that takes a JSON data instance and instantly generates a beautiful, interactive Microsoft Fluent UI v9 form. Export the same JSON to Python as a Pydantic model — either from a browser stub or via the FastAPI backend.
 
 ## Monorepo Structure
 
 | Package | Description |
 |---------|-------------|
-| [`jfluents-web/`](./jfluents-web) | Next.js (App Router) frontend — JSON editor, recursive UI renderer, DataProvider adapter |
+| [`jfluents-web/`](./jfluents-web) | Next.js (App Router) frontend — JSON editor, recursive UI renderer, export source switcher |
 | [`jfluents-api/`](./jfluents-api) | FastAPI backend — Pydantic model generation via `datamodel-code-generator` |
 
-## Two-Mode System
+## Export Sources
 
-### Demo Mode (Browser Only)
+The toolbar **Browser | Backend** control selects where **Export to Python** runs. The generated dialog labels the active source (`Browser stub` or `FastAPI + datamodel-code-generator`).
+
+### Browser
 - JSON parsing, recursive UI generation, and form state run entirely in the browser via React Context.
-- "Export to Python" uses a lightweight client-side Pydantic stub so the app works without a backend.
+- **Export to Python** uses a lightweight client-side Pydantic stub — no server required.
+- Default when running `pnpm dev` without Docker.
 
-### Full-Stack Mode (Local Backend)
-- Toggle **Full-Stack** in the toolbar.
-- "Export to Python" proxies through Next.js (`/api/generate-pydantic`) to FastAPI (`POST /generate/pydantic`).
-- Backend uses `datamodel-code-generator` to return a real Pydantic v2 model string.
+### Backend
+- Select **Backend** in the toolbar (shown as unavailable if the API is not running or not configured).
+- **Export to Python** proxies through Next.js (`/api/generate-pydantic`) to FastAPI (`POST /generate/pydantic`).
+- Uses `datamodel-code-generator` to return a real Pydantic v2 model string.
 
-## Quick Start — Demo Mode
+## Quick Start — Browser Only
 
 ```bash
 cd jfluents-web
@@ -38,9 +41,9 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Load a template from the dropdown or paste JSON on the left; the Fluent UI preview updates live on the right.
+Open [http://localhost:3000](http://localhost:3000). Load a template from the dropdown or paste JSON on the left; the Fluent UI preview updates live on the right. **Browser** is selected by default — click **Export to Python** anytime.
 
-## Quick Start — Full-Stack (Docker)
+## Quick Start — with Backend (Docker)
 
 ```bash
 docker compose up --build
@@ -49,9 +52,9 @@ docker compose up --build
 - Web: [http://localhost:3000](http://localhost:3000)
 - API: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-Toggle **Full-Stack** mode and click **Export to Python** to receive a generated Pydantic model from the backend.
+Docker starts the web app with **Backend** pre-selected (`BACKEND_ENABLED=true`). Click **Export to Python** to receive a generated Pydantic model from FastAPI.
 
-## Quick Start — Full-Stack (Local Dev)
+## Quick Start — with Backend (Local Dev)
 
 **Terminal 1 — API:**
 ```bash
@@ -65,10 +68,10 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd jfluents-web
 pnpm install
-API_URL=http://localhost:8000 pnpm dev
+API_URL=http://localhost:8000 BACKEND_ENABLED=true pnpm dev
 ```
 
-Set the toolbar to **Full-Stack** before exporting.
+Select **Backend** in the toolbar before exporting. `BACKEND_ENABLED=true` lets the UI detect and report backend availability; `API_URL` points the Next.js proxy at your local FastAPI instance.
 
 ## Architecture
 
@@ -85,9 +88,19 @@ JsonEditor + Templates
   PreviewPanel
 
 Toolbar → DataProvider (Adapter)
-   ├─ Demo: BrowserDataProvider (client stub)
-   └─ Full-Stack: BackendDataProvider → /api/generate-pydantic → FastAPI
+   ├─ Browser: BrowserDataProvider (client stub)
+   └─ Backend: BackendDataProvider → /api/generate-pydantic → FastAPI
 ```
+
+### Toolbar
+
+| Control | Purpose |
+|---------|---------|
+| Theme toggle | Switch light / dark mode |
+| Help | Welcome dialog and guided tour |
+| Fluent UI | Open Microsoft Fluent UI v9 docs |
+| **Browser \| Backend** | Python export source |
+| **Export to Python** | Generate and show Pydantic code |
 
 ### Type → Component Mapping
 
@@ -111,7 +124,8 @@ Recursion is bounded by `MAX_DEPTH = 20` with stable path-based React keys.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `API_URL` | `http://localhost:8000` | FastAPI base URL (Next.js server-side proxy) |
-| `NEXT_PUBLIC_BACKEND_MODE` | `demo` | Initial mode: `demo` or `full-stack` |
+| `BACKEND_ENABLED` | unset | Set to `true` to enable backend availability checks and export via FastAPI |
+| `NEXT_PUBLIC_BACKEND_MODE` | `demo` | Initial toolbar selection: `demo` → **Browser**, `full-stack` → **Backend** |
 | `WEB_ORIGIN` | `http://localhost:3000` | CORS origin for FastAPI |
 
 ## Tech Stack
