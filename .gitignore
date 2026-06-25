@@ -24,3 +24,6 @@ jfluents-api/**/__pycache__/
 
 # Logs
 *.log
+
+# GitHub Pages build stash
+.pages-build-api-stash/

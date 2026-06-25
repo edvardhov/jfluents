@@ -43,6 +43,8 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000). Load a template from the dropdown or paste JSON on the left; the Fluent UI preview updates live on the right. **Browser** is selected by default — click **Export to Python** anytime.
 
+**Live demo:** [edvardhov.github.io/jfluents](https://edvardhov.github.io/jfluents/) (Browser export only — no backend on GitHub Pages).
+
 ## Quick Start — with Backend (Docker)
 
 ```bash
@@ -127,6 +129,18 @@ Recursion is bounded by `MAX_DEPTH = 20` with stable path-based React keys.
 | `BACKEND_ENABLED` | unset | Set to `true` to enable backend availability checks and export via FastAPI |
 | `NEXT_PUBLIC_BACKEND_MODE` | `demo` | Initial toolbar selection: `demo` → **Browser**, `full-stack` → **Backend** |
 | `WEB_ORIGIN` | `http://localhost:3000` | CORS origin for FastAPI |
+
+## Deployment
+
+### GitHub Pages
+
+The web app deploys automatically to GitHub Pages on every push to `main`:
+
+**https://edvardhov.github.io/jfluents/**
+
+- Static export via `.github/workflows/deploy-pages.yml`
+- **Browser** export works; **Backend** requires Docker or local FastAPI (API routes are not available on Pages)
+- Local static build: `cd jfluents-web && pnpm build:pages` → output in `jfluents-web/out`
 
 ## Tech Stack
 
