@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ./jfluents-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      WEB_ORIGIN: http://localhost:3000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: jfluents-web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://api:8000
+      BACKEND_ENABLED: "true"
+      NEXT_PUBLIC_BACKEND_MODE: full-stack
+    depends_on:
+      api:
+        condition: service_healthy

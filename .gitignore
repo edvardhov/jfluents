@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+jfluents-web/.next/
+jfluents-web/out/
+
+# Python
+jfluents-api/.venv/
+jfluents-api/__pycache__/
+jfluents-api/**/__pycache__/
+*.pyc
+
+# Env
+.env
+.env.local
+.env*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log

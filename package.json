@@ -1,0 +1,27 @@
+{
+  "name": "jfluents",
+  "version": "0.1.0",
+  "description": "JSON to Fluent UI v9 forms with optional Pydantic export via FastAPI",
+  "license": "MIT",
+  "author": "Edvard Hovhannisyan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/edvardhov/jfluents.git"
+  },
+  "homepage": "https://github.com/edvardhov/jfluents#readme",
+  "bugs": {
+    "url": "https://github.com/edvardhov/jfluents/issues"
+  },
+  "keywords": [
+    "fluent-ui",
+    "nextjs",
+    "pydantic",
+    "fastapi",
+    "json",
+    "form-generator",
+    "react",
+    "typescript",
+    "python"
+  ],
+  "private": false
+}
