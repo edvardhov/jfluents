@@ -134,11 +134,13 @@ Recursion is bounded by `MAX_DEPTH = 20` with stable path-based React keys.
 
 ### GitHub Pages
 
-The web app deploys automatically to GitHub Pages on every push to `main`:
+The web app deploys automatically to GitHub Pages on every merge to `main`:
 
 **https://edvardhov.github.io/jfluents/**
 
-- Static export via `.github/workflows/deploy-pages.yml`
+- Static export via `.github/workflows/deploy-pages.yml` (runs after merge)
+- **CI** (`.github/workflows/ci.yml`) runs lint and build checks on every pull request
+- `main` is branch-protected — changes land only via pull request
 - **Browser** export works; **Backend** requires Docker or local FastAPI (API routes are not available on Pages)
 - Local static build: `cd jfluents-web && pnpm build:pages` → output in `jfluents-web/out`
 
